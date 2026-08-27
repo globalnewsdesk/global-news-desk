@@ -1,95 +1,200 @@
+const stories = [
+  {
+    category: "WORLD",
+    title: "The world at a glance",
+    description:
+      "Follow important international developments, major events and stories shaping the world.",
+  },
+  {
+    category: "PAKISTAN",
+    title: "Pakistan in focus",
+    description:
+      "Stay informed about the latest national developments, communities and important stories.",
+  },
+  {
+    category: "BUSINESS",
+    title: "Business & markets",
+    description:
+      "Explore business news, markets, technology companies and economic developments.",
+  },
+];
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-gray-900">
-      <header className="border-b border-gray-200">
-        <div className="mx-auto max-w-7xl px-6 py-5">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-600">
-                Global News Desk
-              </p>
-              <h1 className="mt-1 text-3xl font-bold tracking-tight">
-                World news, clearly delivered.
-              </h1>
+    <main className="min-h-screen bg-slate-950 text-white">
+      {/* Header */}
+      <header className="border-b border-white/10 bg-slate-950/95">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <div>
+            <div className="text-2xl font-bold tracking-tight">
+              Global <span className="text-cyan-400">News Desk</span>
             </div>
-
-            <nav className="flex flex-wrap gap-4 text-sm font-medium text-gray-600">
-              <a href="#" className="hover:text-red-600">World</a>
-              <a href="#" className="hover:text-red-600">Pakistan</a>
-              <a href="#" className="hover:text-red-600">Business</a>
-              <a href="#" className="hover:text-red-600">Technology</a>
-              <a href="#" className="hover:text-red-600">Sports</a>
-            </nav>
+            <div className="mt-1 text-xs text-slate-400">
+              NEWS • EXPLAINED • CONNECTED
+            </div>
           </div>
+
+          <button className="rounded-full border border-white/15 px-4 py-2 text-sm text-slate-200 hover:bg-white/10">
+            EN
+          </button>
         </div>
+
+        <nav className="mx-auto flex max-w-7xl gap-7 overflow-x-auto px-6 pb-4 text-sm font-medium text-slate-300">
+          <a href="#" className="text-cyan-400">
+            Home
+          </a>
+          <a href="#world" className="hover:text-white">
+            World
+          </a>
+          <a href="#pakistan" className="hover:text-white">
+            Pakistan
+          </a>
+          <a href="#business" className="hover:text-white">
+            Business
+          </a>
+          <a href="#technology" className="hover:text-white">
+            Technology
+          </a>
+          <a href="#sports" className="hover:text-white">
+            Sports
+          </a>
+        </nav>
       </header>
 
-      <section className="mx-auto max-w-7xl px-6 py-12">
-        <div className="rounded-3xl bg-gray-100 p-8 md:p-12">
-          <p className="text-sm font-semibold uppercase tracking-wider text-red-600">
-            Welcome
+      {/* Breaking news */}
+      <div className="border-b border-red-500/20 bg-red-950/30">
+        <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3 text-sm">
+          <span className="rounded bg-red-500 px-2 py-1 text-xs font-bold">
+            BREAKING
+          </span>
+          <span className="text-slate-300">
+            Global News Desk is being built — live news coverage coming soon.
+          </span>
+        </div>
+      </div>
+
+      {/* Hero */}
+      <section className="mx-auto max-w-7xl px-6 py-20">
+        <div className="max-w-4xl">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
+            Your window to the world
           </p>
 
-          <h2 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">
-            Your multilingual window to the world.
-          </h2>
+          <h1 className="text-5xl font-bold leading-tight tracking-tight sm:text-7xl">
+            World news,
+            <br />
+            <span className="text-cyan-400">clearly delivered.</span>
+          </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-            Global News Desk is being built to bring important stories from
-            around the world together in one fast, modern and accessible place.
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400">
+            Global News Desk brings important stories together in one modern,
+            accessible and multilingual news platform.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button className="rounded-full bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700">
-              Latest News
-            </button>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a
+              href="#latest"
+              className="rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-300"
+            >
+              Explore latest news
+            </a>
 
-            <button className="rounded-full border border-gray-300 bg-white px-6 py-3 font-semibold hover:bg-gray-50">
-              Explore Languages
-            </button>
+            <a
+              href="#languages"
+              className="rounded-full border border-white/15 px-6 py-3 font-semibold hover:bg-white/10"
+            >
+              Explore languages
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-12">
+      {/* Main stories */}
+      <section id="latest" className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="mb-8">
+          <p className="text-sm font-semibold tracking-widest text-cyan-400">
+            LATEST
+          </p>
+          <h2 className="mt-2 text-3xl font-bold">Stories that matter</h2>
+        </div>
+
         <div className="grid gap-6 md:grid-cols-3">
-          <article className="rounded-2xl border border-gray-200 p-6">
-            <p className="text-sm font-semibold text-red-600">WORLD</p>
-            <h3 className="mt-3 text-xl font-bold">
-              News from around the globe
-            </h3>
-            <p className="mt-3 text-gray-600">
-              Follow major international stories as they develop.
-            </p>
-          </article>
+          {stories.map((story) => (
+            <article
+              key={story.category}
+              className="rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition hover:-translate-y-1 hover:bg-white/[0.07]"
+            >
+              <div className="text-xs font-bold tracking-widest text-cyan-400">
+                {story.category}
+              </div>
 
-          <article className="rounded-2xl border border-gray-200 p-6">
-            <p className="text-sm font-semibold text-red-600">LANGUAGES</p>
-            <h3 className="mt-3 text-xl font-bold">
-              Built for multilingual readers
-            </h3>
-            <p className="mt-3 text-gray-600">
-              Our platform will support multiple languages and localized
-              experiences.
-            </p>
-          </article>
+              <h3 className="mt-4 text-2xl font-bold">{story.title}</h3>
 
-          <article className="rounded-2xl border border-gray-200 p-6">
-            <p className="text-sm font-semibold text-red-600">COMING NEXT</p>
-            <h3 className="mt-3 text-xl font-bold">
-              Live news infrastructure
-            </h3>
-            <p className="mt-3 text-gray-600">
-              Search, categories, sources, articles and more will be added
-              step by step.
-            </p>
-          </article>
+              <p className="mt-4 leading-7 text-slate-400">
+                {story.description}
+              </p>
+
+              <button className="mt-6 text-sm font-semibold text-white hover:text-cyan-400">
+                Read more →
+              </button>
+            </article>
+          ))}
         </div>
       </section>
 
-      <footer className="border-t border-gray-200">
-        <div className="mx-auto max-w-7xl px-6 py-8 text-sm text-gray-500">
-          © {new Date().getFullYear()} Global News Desk. All rights reserved.
+      {/* Technology */}
+      <section id="technology" className="border-y border-white/10 bg-white/[0.02]">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <p className="text-sm font-semibold tracking-widest text-cyan-400">
+            COMING NEXT
+          </p>
+          <h2 className="mt-3 text-3xl font-bold">
+            A smarter way to follow the news
+          </h2>
+          <p className="mt-5 max-w-2xl leading-8 text-slate-400">
+            Search, trusted sources, categories, article pages, translations,
+            personalized feeds and live news infrastructure will be added
+            step by step.
+          </p>
+        </div>
+      </section>
+
+      {/* Languages */}
+      <section id="languages" className="mx-auto max-w-7xl px-6 py-20">
+        <div className="rounded-3xl border border-cyan-400/20 bg-cyan-400/[0.04] p-8 sm:p-12">
+          <p className="text-sm font-semibold tracking-widest text-cyan-400">
+            MULTILINGUAL
+          </p>
+
+          <h2 className="mt-3 text-3xl font-bold">
+            News for readers around the world.
+          </h2>
+
+          <p className="mt-5 max-w-2xl leading-8 text-slate-400">
+            Global News Desk is designed from the beginning to support
+            multiple languages and localized experiences.
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            {["English", "اردو", "العربية", "Español", "Français"].map(
+              (language) => (
+                <span
+                  key={language}
+                  className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300"
+                >
+                  {language}
+                </span>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <span>© 2026 Global News Desk</span>
+          <span>World news, clearly delivered.</span>
         </div>
       </footer>
     </main>
